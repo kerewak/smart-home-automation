@@ -13,7 +13,6 @@ public abstract class SmartDevice {
         this.deviceName = deviceName;
     }
 
-
     public String getDeviceId() { return deviceId; }
 
     public void rename(String newName) { deviceName = newName; }
@@ -38,7 +37,7 @@ public abstract class SmartDevice {
     public abstract void operate();
 
     /* Her cihaz açılışta kendi donanım testini yapar. */
-    public abstract void diagnose();
+    public abstract boolean diagnose();
 
     public abstract String getDeviceType();
 
