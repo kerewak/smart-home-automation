@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 
 public abstract class SmartDevice {
     private String deviceId;
@@ -6,14 +7,30 @@ public abstract class SmartDevice {
     private String model;
     private String firmwareVersion;
     private String location;
+    private ArrayList<String> errorLogs;
+
+    private boolean isActive;
 
 
     public SmartDevice(String deviceId, String deviceName) {
         this.deviceId = deviceId;
         this.deviceName = deviceName;
+        /* Her cihaz operate edilirken ortaya çıkan hataları bu array içerisine gönderecek. */
+        errorLogs = new ArrayList<String>();
+        isActive = false;
     }
 
     public String getDeviceId() { return deviceId; }
+
+    public String getDeviceName() { return deviceName; }
+
+    public String getManufacturer() { return manufacturer; }
+
+    public String getModel() { return model; }
+
+    public String getFirmwareVersion() { return firmwareVersion; }
+
+    public String getLocation() { return location; }
 
     public void rename(String newName) { deviceName = newName; }
 
@@ -21,13 +38,24 @@ public abstract class SmartDevice {
 
     public void updateFirmware(String version) { firmwareVersion = version; }
 
-    public void connectToNetwork(String ssid) {
+    public boolean connectToNetwork(String ssid) {
+        /* ssid kontrolü */
+        if (ssid.equals("dogru_ssid")) {
+            return true;
+        }
+        else {
+            String hata = "Bağlantı başarısız.";
+            errorLogs.add(hata);
+            return false;
+        }
+        
+    }   
 
-    }
+    public void setActive(boolean active) { isActive = active; }
 
-    public void disconnect() {
+    public boolean isActive() { return isActive; }
 
-    }
+    public final void disconnect() { isActive = false; }
 
     public void ping() {
 
@@ -35,6 +63,9 @@ public abstract class SmartDevice {
 
     /* Her cihaz kendi donanımına göre açılır. */
     public abstract void operate();
+
+    /* Her cihazın kendi kapanış mesajı olur. */
+    public abstract void onDisconnect();
 
     /* Her cihaz açılışta kendi donanım testini yapar. */
     public abstract boolean diagnose();
