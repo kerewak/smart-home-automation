@@ -28,8 +28,8 @@ public class SmartThermostat extends SmartDevice implements Controllable{
         disconnect();
     }
 
-    public void decrease(float value) {
-        if (!isActive()) {
+    public void increase(float value) {
+        if (isActive()) {
             if ((heat + value) < maxHeat) {
                 heat += value;
             }
@@ -39,7 +39,7 @@ public class SmartThermostat extends SmartDevice implements Controllable{
         }
     }
 
-    public void increase(float value) {
+    public void decrease(float value) {
         if (isActive()) {
             if ((heat - value) > minHeat) {
                 heat -= value;
@@ -66,5 +66,9 @@ public class SmartThermostat extends SmartDevice implements Controllable{
     }
 
     public String reportErrorLogs() { return ""; }
+
+    public void doSet(float value) {
+
+    }
 
 }

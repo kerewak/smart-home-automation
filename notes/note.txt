@@ -1,0 +1,22 @@
+Akıllı ev eşyaları otomasyonu.
+
+
+SmartDevice soyut sınıfından türetilen,
+Reportable veya Controllable arayüzlerinden implemente edilebilen,
+Akıllı eşya sınıfları var.
+
+
+
+SmartDevice sınıfı: id, isim, tip, üretici, model, yazılım versiyonu, eşya lokasyonu, hata kayıtlarını, ve açık/kapalı olma durumu fieldlarını içeriyor.
+
+
+SmartLight
+
+
+
+
+Kişi set oluşturabilsin, istediği zaman önceden ayarlamış olduğu ayarları tek tıkla değiştirebilsin.
+
+Temp sınıfı da birden fazla set'i aynı anda çalıştırabilsin.
+
+

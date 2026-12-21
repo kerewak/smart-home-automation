@@ -3,12 +3,17 @@ import java.util.ArrayList;
 public class SmartLight extends SmartDevice implements Controllable, Reportable {
 
     private float brightness;
+    private final float minBrightness;
+    private final float maxBrightness;
     private ArrayList<String> colors;
     private String currentColor;
 
     public SmartLight(String deviceId, String deviceName) {
         super(deviceId, deviceName);
-        brightness = 0;
+        minBrightness = 0;
+        maxBrightness = 10;
+
+        brightness = minBrightness;
 
         colors = new ArrayList<String>();
         colors.add("Yellow"); colors.add("White"); colors.add("Blue"); colors.add("Pink");
@@ -45,26 +50,26 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
     }
 
 
-    public void decrease(float value) {
+    public void increase(float value) {
         /* Cihaz açıksa artırma işlemi yapılabilir. */
         if (isActive()) {
-            if ((brightness + value) < 100) {
+            if ((brightness + value) < maxBrightness) {
                 brightness += value;
             }
             else {
-                brightness = 100;
+                brightness = maxBrightness;
             }
         }
     }
 
-    public void increase(float value) {
+    public void decrease(float value) {
         /* Cihaz açıksa azaltma işlemi yapılabilir. */
         if (isActive()) {
-            if ((brightness - value) > 0) {
+            if ((brightness - value) > minBrightness) {
                 brightness -= value;
             }
             else {
-                brightness = 0;
+                brightness = minBrightness;
             }
         }
     }  
@@ -98,4 +103,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
 
     public String reportErrorLogs() { return ""; }
 
+
+    
 }

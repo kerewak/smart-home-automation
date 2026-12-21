@@ -9,6 +9,7 @@ public abstract class SmartDevice {
     private String firmwareVersion;
     private String location;
     private ArrayList<String> errorLogs;
+    /*private ArrayList<Set> sets;*/
     private boolean isActive;
 
 
@@ -17,6 +18,7 @@ public abstract class SmartDevice {
         this.deviceName = deviceName;
         /* Her cihaz operate edilirken ortaya çıkan hataları bu array içerisine gönderecek. */
         errorLogs = new ArrayList<String>();
+        /*sets = new ArrayList<Set>();*/
         setActive(false);
     }
 
@@ -79,6 +81,13 @@ public abstract class SmartDevice {
 
     /* Her cihaz açılışta kendi donanım testini yapar. */
     public abstract boolean diagnose();
+
+
+    /* set oluştur, bu seti temp'e gönderebilsin. */
+ /* public Set makeSet(String type, String label, float value) {
+        Set set = new Set(type, label, value);
+        return set;
+    }*/
 
 }
 
