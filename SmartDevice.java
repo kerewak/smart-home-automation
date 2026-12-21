@@ -8,7 +8,6 @@ public abstract class SmartDevice {
     private String firmwareVersion;
     private String location;
     private ArrayList<String> errorLogs;
-
     private boolean isActive;
 
 
@@ -23,18 +22,21 @@ public abstract class SmartDevice {
     public String getDeviceId() { return deviceId; }
 
     public String getDeviceName() { return deviceName; }
+    public void rename(String newName) { deviceName = newName; }
 
     public String getManufacturer() { return manufacturer; }
+    public void setManufacturer(String manufacturer) { this.manufacturer = manufacturer; }
 
     public String getModel() { return model; }
 
     public String getFirmwareVersion() { return firmwareVersion; }
+    public void updateFirmwareVersion(String newVersion) {firmwareVersion = newVersion;}
 
     public String getLocation() { return location; }
 
-    public void rename(String newName) { deviceName = newName; }
 
-    public void assignToRoom (String room) { this.location = room; }
+
+    public void assignToRoom (String room) { location = room; }
 
     public void updateFirmware(String version) { firmwareVersion = version; }
 
@@ -45,7 +47,7 @@ public abstract class SmartDevice {
         }
         else {
             String hata = "Bağlantı başarısız.";
-            errorLogs.add(hata);
+            addErrorLog(hata);
             return false;
         }
         
@@ -59,6 +61,10 @@ public abstract class SmartDevice {
 
     public void ping() {
 
+    }
+
+    public void addErrorLog(String error) {
+        errorLogs.add(error);
     }
 
     /* Her cihaz kendi donanımına göre açılır. */

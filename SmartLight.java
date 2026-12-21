@@ -4,24 +4,38 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
 
     private String deviceType;
     private float brightness;
-    private ArrayList<String> errorLogs;
+    private ArrayList<String> colors;
+    private String currentColor;
 
     public SmartLight(String deviceId, String deviceName) {
         super(deviceId, deviceName);
         brightness = 0;
-        errorLogs = new ArrayList<String>();
+
+        colors = new ArrayList<String>();
+        colors.add("Yellow"); colors.add("White"); colors.add("Blue"); colors.add("Pink");
+        setColor("Yellow");
     }
 
     public void operate() {
         if(!diagnose()) {
             String hata = ("Donanım testi başarısız, işlem durduruldu.");
             System.out.println(hata);
-            errorLogs.add(hata);
+            addErrorLog(hata);
         }
 
         /* Cihaz aktif. */
         setActive(true);
         System.out.println("Akıllı lamba çalışıyor.");
+    }
+
+    
+    public float getBrightness() { return brightness; }
+
+
+    public void setColor(String color) {
+        if (colors.contains(color) && !currentColor.equals(color)) {
+            currentColor = color;
+        }
     }
 
 
@@ -30,26 +44,31 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
         disconnect();
     }
 
-    public float getBrightness() { return brightness; }
 
     public void decrease(float value) {
-        if ((brightness + value) < 100) {
-            brightness += value;
+        /* Cihaz açıksa artırma işlemi yapılabilir. */
+        if (isActive()) {
+            if ((brightness + value) < 100) {
+                brightness += value;
+            }
+            else {
+                brightness = 100;
+            }
+            System.out.println("Parlaklık: " + getBrightness());
         }
-        else {
-            brightness = 100;
-        }
-        System.out.println("Parlaklık: " + getBrightness());
     }
 
     public void increase(float value) {
-        if ((brightness - value) > 0) {
-            brightness -= value;
+        /* Cihaz açıksa azaltma işlemi yapılabilir. */
+        if (isActive()) {
+            if ((brightness - value) > 0) {
+                brightness -= value;
+            }
+            else {
+                brightness = 0;
+            }
+            System.out.println("Parlaklık: " + getBrightness());
         }
-        else {
-            brightness = 0;
-        }
-        System.out.println("Parlaklık: " + getBrightness());
     }  
 
 
@@ -63,7 +82,9 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
     }
 
     public void reboot() {
-
+        /* Cihazın yeniden başlatılması. */
+        onDisconnect();
+        operate();
     }
 
     public String reportStatus() {
@@ -88,6 +109,7 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
     public String reportErrorLogs() {
         return "";
     }
+
 
     public String reportUpTime() {
         return "";
