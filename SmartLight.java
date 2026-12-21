@@ -1,8 +1,7 @@
 import java.util.ArrayList;
 
-public class SmartLight extends SmartDevice implements Controllable, Reportable{
+public class SmartLight extends SmartDevice implements Controllable, Reportable {
 
-    private String deviceType;
     private float brightness;
     private ArrayList<String> colors;
     private String currentColor;
@@ -19,7 +18,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
     public void operate() {
         if(!diagnose()) {
             String hata = ("Donanım testi başarısız, işlem durduruldu.");
-            System.out.println(hata);
             addErrorLog(hata);
         }
 
@@ -35,12 +33,14 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
     public void setColor(String color) {
         if (colors.contains(color) && !currentColor.equals(color)) {
             currentColor = color;
+            return;
         }
+        addErrorLog("Unknown color: " + color);
     }
 
 
     public void onDisconnect() {
-        System.out.println("Cihaz kapanıyor...");
+        System.out.println("Akıllı lamba kapanıyor...");
         disconnect();
     }
 
@@ -54,7 +54,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
             else {
                 brightness = 100;
             }
-            System.out.println("Parlaklık: " + getBrightness());
         }
     }
 
@@ -67,7 +66,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
             else {
                 brightness = 0;
             }
-            System.out.println("Parlaklık: " + getBrightness());
         }
     }  
 
@@ -75,10 +73,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
     public boolean diagnose() {
         /* Donanım ve bellek kontrolü yap */
         return true;
-    }
-
-    public String getDeviceType() {
-        return deviceType;
     }
 
     public void reboot() {
@@ -102,16 +96,6 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable{
         return status;
     }
 
-    public String reportEnergyData() {
-        return "";
-    }
+    public String reportErrorLogs() { return ""; }
 
-    public String reportErrorLogs() {
-        return "";
-    }
-
-
-    public String reportUpTime() {
-        return "";
-    }
 }

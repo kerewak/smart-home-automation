@@ -3,6 +3,7 @@ import java.util.ArrayList;
 public abstract class SmartDevice {
     private String deviceId;
     private String deviceName;
+    private String deviceType;
     private String manufacturer;
     private String model;
     private String firmwareVersion;
@@ -16,13 +17,16 @@ public abstract class SmartDevice {
         this.deviceName = deviceName;
         /* Her cihaz operate edilirken ortaya çıkan hataları bu array içerisine gönderecek. */
         errorLogs = new ArrayList<String>();
-        isActive = false;
+        setActive(false);
     }
+
 
     public String getDeviceId() { return deviceId; }
 
     public String getDeviceName() { return deviceName; }
     public void rename(String newName) { deviceName = newName; }
+
+    public String getDeviceType() {return deviceType;}
 
     public String getManufacturer() { return manufacturer; }
     public void setManufacturer(String manufacturer) { this.manufacturer = manufacturer; }
@@ -57,7 +61,7 @@ public abstract class SmartDevice {
 
     public boolean isActive() { return isActive; }
 
-    public final void disconnect() { isActive = false; }
+    public final void disconnect() { setActive(false); }
 
     public void ping() {
 
@@ -75,8 +79,6 @@ public abstract class SmartDevice {
 
     /* Her cihaz açılışta kendi donanım testini yapar. */
     public abstract boolean diagnose();
-
-    public abstract String getDeviceType();
 
 }
 

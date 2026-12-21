@@ -1,0 +1,70 @@
+
+
+public class SmartThermostat extends SmartDevice implements Controllable{
+
+    private float heat;
+    private final float maxHeat = 30;
+    private final float minHeat = 16;
+
+
+    public SmartThermostat(String deviceId, String deviceName) {
+        super(deviceId, deviceName);
+        heat = 0;
+    }
+
+    public void operate() {
+        if(!diagnose()) {
+            String hata = "Donanım testi başarısız, işlem durduruldu.";
+            addErrorLog(hata);
+        }
+    }
+
+
+    public float getHeat() { return heat; }
+
+
+    public void onDisconnect() {
+        System.out.println("Akıllı termostat kapanıyor...");
+        disconnect();
+    }
+
+    public void decrease(float value) {
+        if (!isActive()) {
+            if ((heat + value) < maxHeat) {
+                heat += value;
+            }
+            else {
+                heat = maxHeat;
+            }
+        }
+    }
+
+    public void increase(float value) {
+        if (isActive()) {
+            if ((heat - value) > minHeat) {
+                heat -= value;
+            }
+            else {
+                heat = minHeat;
+            }
+        }
+    }
+
+    public boolean diagnose() {return true;}
+
+
+    public void reboot() {
+        onDisconnect();
+        operate();
+    }
+
+    public String reportStatus() {
+        String status = ("ID: " + getDeviceId() + " | " + getDeviceName() + " | " + "Durum: ");
+        status += isActive() ? "Acık" : "Kapalı";
+        status += " | " + "Sıcaklık: " + getHeat();
+        return status;
+    }
+
+    public String reportErrorLogs() { return ""; }
+
+}
