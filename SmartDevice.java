@@ -11,11 +11,13 @@ public abstract class SmartDevice {
     private ArrayList<String> errorLogs;
     /*private ArrayList<Set> sets;*/
     private boolean isActive;
+    protected float unitEnergy;
 
 
     public SmartDevice(String deviceId, String deviceName) {
         this.deviceId = deviceId;
         this.deviceName = deviceName;
+
         /* Her cihaz operate edilirken ortaya çıkan hataları bu array içerisine gönderecek. */
         errorLogs = new ArrayList<String>();
         /*sets = new ArrayList<Set>();*/

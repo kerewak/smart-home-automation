@@ -18,6 +18,8 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
         colors = new ArrayList<String>();
         colors.add("Yellow"); colors.add("White"); colors.add("Blue"); colors.add("Pink");
         setColor("Yellow");
+
+        unitEnergy = 1.2f;
     }
 
     public void operate() {
@@ -42,6 +44,9 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
         }
         addErrorLog("Unknown color: " + color);
     }
+
+
+    public String getCurrentColor() { return currentColor; }
 
 
     public void onDisconnect() {
@@ -104,5 +109,14 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
     public String reportErrorLogs() { return ""; }
 
 
-    
+    public float reportInstantEnergy() {
+        String currentColor = getCurrentColor();
+        float  colorEnergy  = 1f;
+             if (currentColor == "white" ) {colorEnergy = 1.9f;}
+        else if (currentColor == "blue"  ) {colorEnergy = 1.8f;}
+        else if (currentColor == "yellow") {colorEnergy = 1.7f;}
+        else if (currentColor == "pink"  ) {colorEnergy = 1.6f;}
+
+        return (unitEnergy * colorEnergy * 10);
+    }
 }

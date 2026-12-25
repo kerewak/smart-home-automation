@@ -5,4 +5,6 @@ public interface Reportable {
 
     public String reportErrorLogs();
 
+    public float reportInstantEnergy();
+
 }
