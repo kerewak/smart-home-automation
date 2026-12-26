@@ -20,3 +20,4 @@ Kişi set oluşturabilsin, istediği zaman önceden ayarlamış olduğu ayarlar�
 Temp sınıfı da birden fazla set'i aynı anda çalıştırabilsin.
 
 
+SmartThermostat da Reportable'ı implemente etsin. Onun enerji hesaplamasını da ısı seviyesi üzerinden yap.

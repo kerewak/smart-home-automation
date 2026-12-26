@@ -1,6 +1,6 @@
 
 
-public class SmartThermostat extends SmartDevice implements Controllable{
+public class SmartThermostat extends SmartDevice implements Controllable, Reportable{
 
     private float heat;
     private final float maxHeat = 30;
@@ -10,6 +10,8 @@ public class SmartThermostat extends SmartDevice implements Controllable{
     public SmartThermostat(String deviceId, String deviceName) {
         super(deviceId, deviceName);
         heat = 0;
+
+        unitEnergy = 1.3f;
     }
 
     public void operate() {
@@ -67,8 +69,7 @@ public class SmartThermostat extends SmartDevice implements Controllable{
 
     public String reportErrorLogs() { return ""; }
 
-    public void doSet(float value) {
-
+    public float reportInstantEnergy() {
+        return (unitEnergy * getHeat() / 10);
     }
-
 }
