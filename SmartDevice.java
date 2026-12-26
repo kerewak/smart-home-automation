@@ -8,7 +8,7 @@ public abstract class SmartDevice {
     private String model;
     private String firmwareVersion;
     private String location;
-    private ArrayList<String> errorLogs;
+    protected ArrayList<String> errorLogs;
     /*private ArrayList<Set> sets;*/
     private boolean isActive;
     protected float unitEnergy;
@@ -17,7 +17,7 @@ public abstract class SmartDevice {
     public SmartDevice(String deviceId, String deviceName) {
         this.deviceId = deviceId;
         this.deviceName = deviceName;
-
+        firmwareVersion = "1.0";
         /* Her cihaz operate edilirken ortaya çıkan hataları bu array içerisine gönderecek. */
         errorLogs = new ArrayList<String>();
         /*sets = new ArrayList<Set>();*/

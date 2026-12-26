@@ -17,7 +17,7 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
 
         colors = new ArrayList<String>();
         colors.add("Yellow"); colors.add("White"); colors.add("Blue"); colors.add("Pink");
-        setColor("Yellow");
+        currentColor = "Yellow";
 
         unitEnergy = 1.2f;
     }
@@ -103,10 +103,17 @@ public class SmartLight extends SmartDevice implements Controllable, Reportable 
         String status = ("ID: " + getDeviceId() + " | " + getDeviceName() + " | " + "Durum: ");
         status += isActive() ? "Açık" : "Kapalı";
         status += " | " + "Parlaklık: " + getBrightness();
+        status += " | " + "Anlık enerji tüketimi: " + reportInstantEnergy();
         return status;
     }
 
-    public String reportErrorLogs() { return ""; }
+    public String reportErrorLogs() {
+        String errors = "";
+        for (String error:errorLogs) {
+            errors += (error + "\n");
+        }
+        return errors;
+    }
 
 
     public float reportInstantEnergy() {

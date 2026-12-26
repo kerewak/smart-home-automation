@@ -9,7 +9,7 @@ public class SmartThermostat extends SmartDevice implements Controllable, Report
 
     public SmartThermostat(String deviceId, String deviceName) {
         super(deviceId, deviceName);
-        heat = 0;
+        heat = minHeat;
 
         unitEnergy = 1.3f;
     }
@@ -19,6 +19,9 @@ public class SmartThermostat extends SmartDevice implements Controllable, Report
             String hata = "Donanım testi başarısız, işlem durduruldu.";
             addErrorLog(hata);
         }
+
+        setActive(true);
+        System.out.println("Akıllı termostat çalışıyor.");
     }
 
 
@@ -64,10 +67,17 @@ public class SmartThermostat extends SmartDevice implements Controllable, Report
         String status = ("ID: " + getDeviceId() + " | " + getDeviceName() + " | " + "Durum: ");
         status += isActive() ? "Acık" : "Kapalı";
         status += " | " + "Sıcaklık: " + getHeat();
+        status += " | " + "Anlık enerji tüketimi: " + reportInstantEnergy();
         return status;
     }
 
-    public String reportErrorLogs() { return ""; }
+    public String reportErrorLogs() { 
+        String errors = "";
+        for (String error:errorLogs) {
+            errors += (error + "\n");
+        }
+        return errors;
+    }
 
     public float reportInstantEnergy() {
         return (unitEnergy * getHeat() / 10);

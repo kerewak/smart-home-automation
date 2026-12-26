@@ -1,12 +1,12 @@
 
-public class SmallCurtain extends SmartDevice implements Controllable{
+public class SmartCurtain extends SmartDevice implements Controllable{
 
     public int openness;
     public final int minOpenness;
     public final int maxOpenness;
 
 
-    public SmallCurtain(String deviceId, String deviceName) {
+    public SmartCurtain(String deviceId, String deviceName) {
         super(deviceId, deviceName);
 
         minOpenness = 0;
@@ -20,6 +20,9 @@ public class SmallCurtain extends SmartDevice implements Controllable{
             String hata = "Donanım testi başarısız, işlem durduruldu.";
             addErrorLog(hata);
         }
+
+        setActive(true);
+        System.out.println("Akıllı perde çalışıyor.");
     }
 
     public float getOpenness() { return openness; }
